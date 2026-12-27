@@ -17,7 +17,7 @@
 ## Estado Actual de Plataformas (`v0.1.0` — `Track S` Completado)
 | Formato / Host | Estado | Stack |
 |---|---|---|
-| `ABDMCX0X` (`kMc303TypeIndex = 20`) | ✅ Integrado (`T4`) | `ABDShared::Mc303Synth` + `UnitKit v2` |
+| `ABDMCX0X` (`kMc303TypeIndex = 53`) | ✅ Integrado (`T4`) | `ABDShared::Mc303Synth` + `UnitKit v2` |
 | `CLAP` / `VST3` / `VST2` / `Standalone` | ✅ Compilado y validado (`T5..T7`, `pluginval` L10 `SUCCESS`) | `ABDShared::PluginWrapper` (`CLAP` + `clap-wrapper` + `CHOC` + `miniaudio` + `libremidi`, `0 % JUCE`) |
 | `WASM` (AudioWorklet) | ✅ Operativo en navegador (`T5..T6`) | `WasmWrapper.cmake` (`abd_add_wasm_plugin`) + `BaseWasmAudioBridge` |
 | `AUv2` (macOS Universal) | 📋 Configurado en CMake (`T5`, pendiente build en macOS) | `clap-wrapper` (`x86_64;arm64`) |

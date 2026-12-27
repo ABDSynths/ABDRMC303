@@ -102,9 +102,9 @@ flowchart LR
   - Alta en `engineMetadata.js` (`roland-mc303.webp`), `unifiedEngineControlSpecs.js`, `SynthEngines/index.js` y `engineId: "mc303_synth"` en `roland_mc303_parameter_spec.json`.
 - **DoD:** `npx vitest run Components/q2-guard-test.test.js tests/mc303EnginePanel.test.js Contracts/Contracts.test.js` en verde (`26/26` passed); en `tests/unitKitAndShell.test.js`, `3/4` funcionales en verde (1 fallo preexistente ajeno a MC-303: `unitKitControls.js` en 244 L > 200 L).
 
-### `T4` — Integración en `ABDMCX0X` (`kMc303TypeIndex = 20`) *(Completada `[x]`)*
+### `T4` — Integración en `ABDMCX0X` (`kMc303TypeIndex = 53`) *(Completada `[x]`)*
 - **Dependencias:** `T2`, `T3`.
-- **Archivos:** `McxEngineRegistry.h/.cpp` (`kMc303TypeIndex = 20`), `McxParamRouter.h`, `McxHardwareInbound.cpp`, los **3** `CMakeLists.txt` (`CMakeLists.txt`, `dry/CMakeLists.txt`, `wasm/CMakeLists.txt`), `MODEL_COVERS` en `vite.config.ts`, `McxEngineCatalogDefaults.ts`, `McxRomplerStateFlatten.ts`, `McxPhase8MultiEngineTests.cpp` y `line_limits_allowlist.txt`.
+- **Archivos:** `McxEngineRegistry.h/.cpp` (`kMc303TypeIndex = 53`), `McxParamRouter.h`, `McxHardwareInbound.cpp`, los **3** `CMakeLists.txt` (`CMakeLists.txt`, `dry/CMakeLists.txt`, `wasm/CMakeLists.txt`), `MODEL_COVERS` en `vite.config.ts`, `McxEngineCatalogDefaults.ts`, `McxRomplerStateFlatten.ts`, `McxPhase8MultiEngineTests.cpp` y `line_limits_allowlist.txt`.
 - **DoD:** `audit_line_limits.py` (`0` errores), `npx vite build` (`roland-mc303.webp` incluido), `wasm\build_wasm.bat`, `build_headless` (`22/23` CTest en verde incluida `McxPhase8MultiEngineTests`; 1 fallo preexistente ajeno a MC-303 en `MikroViusSoundEngineTests`) y `dry/` (`ABDMCX0X_CLAP`, `VST3`, `VST2`, `Standalone`) en verde.
 
 ### `T5` — Adaptador Nativo `dry/` (`PluginWrapper`) y `wasm/` (`WasmWrapper`) *(Completada `[x]`)*

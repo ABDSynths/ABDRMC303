@@ -39,7 +39,7 @@
   - **Verificación:** `q2-guard-test.test.js` (1/1), `mc303EnginePanel.test.js` (5/5) y `Contracts.test.js` (20/20) en verde (`26/26`).
 
 - **Integración en `ABDMCX0X` (`T4` completada):**
-  - `ABDMCX0X`: `McxEngineRegistry.h/.cpp` (`kMc303TypeIndex = 20`), `McxParamRouter.h`, `McxHardwareInbound.cpp` (GS/MC-303 DT1 + alias `pitch`/`reverb`/`chorus`), enlace `ABDShared::Mc303Synth` en los 3 `CMakeLists.txt` (`CMakeLists.txt`, `dry/CMakeLists.txt`, `wasm/CMakeLists.txt`), `MODEL_COVERS` en `vite.config.ts`, `McxEngineCatalogDefaults.ts` y `McxRomplerStateFlatten.ts`.
+  - `ABDMCX0X`: `McxEngineRegistry.h/.cpp` (`kMc303TypeIndex = 53`), `McxParamRouter.h`, `McxHardwareInbound.cpp` (GS/MC-303 DT1 + alias `pitch`/`reverb`/`chorus`), enlace `ABDShared::Mc303Synth` en los 3 `CMakeLists.txt` (`CMakeLists.txt`, `dry/CMakeLists.txt`, `wasm/CMakeLists.txt`), `MODEL_COVERS` en `vite.config.ts`, `McxEngineCatalogDefaults.ts` y `McxRomplerStateFlatten.ts`.
   - **Verificación:** `audit_line_limits.py` (`0` errores), `npx vite build` (incluyendo `roland-mc303.webp`), `wasm\build_wasm.bat`, `build_headless` + `ctest` (`22/23` passed incluyendo `McxPhase8MultiEngineTests`; 1 fallo preexistente en `MikroViusSoundEngineTests`) y `dry/` (`ABDMCX0X_CLAP`, `VST3`, `VST2`, `Standalone`) en verde.
 
 - **Adaptador Nativo `dry/` + `wasm/` (`T5` completada):**

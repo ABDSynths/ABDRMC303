@@ -15,7 +15,7 @@
 | `engineTypeId` | `"mc303_synth"` |
 | `displayName` | `"ABDRMC-303"` |
 | Target CMake en `ABDShared` | `ABDShared::Mc303Synth` (`namespace abd::synth::mc303`) |
-| Índice en `McxEngineRegistry` | `kMc303TypeIndex = 20` |
+| Índice en `McxEngineRegistry` | `kMc303TypeIndex = 53` |
 | Proyecto Standalone / Plugin / WASM | `D:\desarrollos\ABDSynths\ABDRMC303` (`TARGET ABDRMC303`) |
 | `BUNDLE_IDENTIFIER` | `"com.abdsynths.abdrmc303"` |
 | `AU_MANUFACTURER_CODE` / `AU_SUBTYPE_CODE` | `"ABDS"` / `"M303"` |
@@ -37,7 +37,7 @@
 
 ### 1.4 Despliegue Dual-Host Zero-Fork
 Un único núcleo DSP C++20 y un único panel `UnitKit v2` en `ABDShared` se despliegan sin bifurcaciones en dos hosts:
-1. **`ABDMCX0X` (Host Multimotor):** Enlaza `ABDShared::Mc303Synth` en `kMc303TypeIndex = 20`, usa `Mc303EnginePanel` con **`0` overrides visuales** (`skin: 'ms2000'`, `expandMode: 'inline'`).
+1. **`ABDMCX0X` (Host Multimotor):** Enlaza `ABDShared::Mc303Synth` en `kMc303TypeIndex = 53`, usa `Mc303EnginePanel` con **`0` overrides visuales** (`skin: 'ms2000'`, `expandMode: 'inline'`).
 2. **`ABDRMC303` (Standalone / VST3 / CLAP / VST2 / AUv2 / WASM):** Compila con `ABDShared::PluginWrapper` (sin JUCE) y `WasmWrapper.cmake`, usando layout **`100vh` Viewport-Locked en 4 bandas** (`SynthNavBar` + Top LCD Bar + cuerpo scrollable + `@abdsynths/midi-keyb` fijo de `155px`) y `registerUnitOverride('abdrmc303_standalone', { expandMode: 'drawer', ... })` donde el cajón lateral derecho muestra **controles básicos + avanzados** sincronizados bidireccionalmente.
 
 ---
@@ -415,7 +415,7 @@ abd_add_wasm_plugin(
    - Implementar `mc303ParamSpecs.js`, `mc303Types.d.ts`, `mc303Blocks.js`, `mc303UnifiedBindings.js`, `mc303DrumMapView.js`, `mc303DrumKitOverview.js`, `Mc303EnginePanel.js` y `roland-mc303.webp` (`512px`), reutilizando los temas ya existentes `mc303.css` y `mc303-light.css`.
    - *DoD:* `npx vitest run Components/q2-guard-test.test.js tests/unitKitAndShell.test.js tests/mc303EnginePanel.test.js` en verde.
 5. **Fase 4 — Integración en `ABDMCX0X`:**
-   - Registrar `kMc303TypeIndex = 20` en `McxEngineRegistry`, `McxParamRouter.h`, `McxHardwareInbound.cpp`, los 3 `CMakeLists.txt` (`CMakeLists.txt`, `dry/CMakeLists.txt`, `wasm/CMakeLists.txt`) y `MODEL_COVERS` en `vite.config.ts`.
+   - Registrar `kMc303TypeIndex = 53` en `McxEngineRegistry`, `McxParamRouter.h`, `McxHardwareInbound.cpp`, los 3 `CMakeLists.txt` (`CMakeLists.txt`, `dry/CMakeLists.txt`, `wasm/CMakeLists.txt`) y `MODEL_COVERS` en `vite.config.ts`.
    - *DoD:* `wasm\build_wasm.bat`, `npx vite build` y `build.bat full` en verde.
 6. **Fase 5 — Host Standalone / Plugin / WASM `ABDRMC303`:**
    - Crear `DspSources.cmake`, `Mc303PluginAdapter.{h,cpp}`, `dry/CMakeLists.txt`, `wasm/CMakeLists.txt`, `WebUI/src/main.js` (`< 150 L`) y los 4 docs raíz (`README.md`, `CHANGELOG.md`, `ROADMAP.md`, `HANDOFF.md`).
