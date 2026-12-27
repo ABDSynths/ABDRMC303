@@ -1,4 +1,5 @@
 #include "../Source/Plugin/Mc303PluginAdapter.h"
+#include "Testing/BankCheckHelper.h"
 
 #include <cmath>
 #include <cstdio>
@@ -65,6 +66,26 @@ int main()
           "RPC getTelemetryJson returns peak telemetry");
     check(rpcState.find("\"schemaVersion\":2") != std::string::npos, "RPC getStateJson returns schemaVersion 2 state");
     check(unk == "{\"ok\":false,\"error\":\"unknown_method\"}", "RPC unknown method returns canonical error");
+
+    // Contract check por banco: semilla ligera (obligatoria) + banco ROM local-only (fallo claro si falta)
+    const std::string vaBank = abd::testing::resolveWorkspaceBankPath("ABDRMC303", "mc303_va_synthetic.abdbank");
+    check(abd::testing::requireBankFile(vaBank, "abdrmc303", "ABDRMC303", "mc303_va_synthetic.abdbank", false),
+          "mc303_va_synthetic.abdbank present in WORKING FOLDER");
+    if (!vaBank.empty())
+    {
+        const std::string vaGeneric = std::filesystem::path(vaBank).generic_string();
+        const std::string mres = plugin.handleCustomBridgeCall("mountBankFromFile", std::string("{\"filePath\":\"") + vaGeneric + "\"}");
+        check(mres == "{\"ok\":true}", "Mounts mc303_va_synthetic.abdbank");
+    }
+    const std::string romBank = abd::testing::resolveWorkspaceBankPath("ABDRMC303", "roland_mc303.abdbank");
+    check(abd::testing::requireBankFile(romBank, "abdrmc303", "ABDRMC303", "roland_mc303.abdbank", true),
+          "roland_mc303.abdbank present in WORKING FOLDER (local_only)");
+    if (!romBank.empty())
+    {
+        const std::string romGeneric = std::filesystem::path(romBank).generic_string();
+        const std::string rres = plugin.handleCustomBridgeCall("mountBankFromFile", std::string("{\"filePath\":\"") + romGeneric + "\"}");
+        check(rres == "{\"ok\":true}", "Mounts roland_mc303.abdbank");
+    }
 
     std::printf("ABDRMC303_DrySmoke: %d passed, %d failed\n", passed, failed);
     return failed == 0 ? 0 : 1;
