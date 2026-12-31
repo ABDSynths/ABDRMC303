@@ -24,7 +24,7 @@ export function mountStandaloneMc303(rootEl, options = {}) {
     parameters: PARAMETERS_SPEC.parameters,
     i18n,
     maxVoices: 28,
-    aboutRepo: 'ajabadia/ABDRMC303',
+    aboutRepo: 'ABDSynths/ABDRMC303',
     aboutVersion: '0.1.0',
     aboutImageSrc: './assets/models/roland-mc303.webp',
     keyboardSpecs: {
